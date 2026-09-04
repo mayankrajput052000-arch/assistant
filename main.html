@@ -1,0 +1,984 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 620px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: #6b7280;
+            margin-bottom: 35px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 15px 28px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* HERO CARD */
+        .hero-card {
+            width: 380px;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(37,99,235,0.15);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dbeafe;
+            border-radius: 18px;
+            font-size: 35px;
+            margin-bottom: 25px;
+        }
+
+        .hero-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .hero-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #6b7280;
+        }
+
+        .mini-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .mini-stats div {
+            text-align: center;
+        }
+
+        .mini-stats strong {
+            display: block;
+            color: #2563eb;
+        }
+
+        .mini-stats small {
+            color: #9ca3af;
+        }
+
+        /* REGISTRATION */
+        .registration {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin: 10px 0;
+        }
+
+        .section-title p {
+            color: #6b7280;
+        }
+
+        /* FORM */
+        .registration-form {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h3 {
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        /* BUTTON */
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* RESULT */
+        .result-box {
+            max-width: 950px;
+            margin: 40px auto 0;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+            display: none;
+        }
+
+        .result-icon {
+            width: 65px;
+            height: 65px;
+            margin: auto;
+            margin-bottom: 20px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .result-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            color: #6b7280;
+        }
+
+        .result-details {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 30px;
+        }
+
+        .result-details span {
+            display: block;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .result-details strong {
+            font-size: 25px;
+            color: #2563eb;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 90px 8%;
+            background: white;
+        }
+
+        .features {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 35px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-card {
+                width: 100%;
+                max-width: 450px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .registration {
+                padding: 60px 5%;
+            }
+
+            .registration-form {
+                padding: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .result-details {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 Registration Assistant
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#register">Register</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🤖 AI Powered Registration System
+            </div>
+
+            <h1>
+                Smart & Easy
+                <span>Registration Assistant</span>
+            </h1>
+
+            <p>
+                Find the right course and registration options
+                using our intelligent registration assistant.
+            </p>
+
+            <a href="#register" class="hero-btn">
+                Start Registration →
+            </a>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="card-icon">
+                🎓
+            </div>
+
+            <h3>
+                Smart Registration
+            </h3>
+
+            <p>
+                Enter your academic details and let our system
+                help you find suitable registration options.
+            </p>
+
+            <div class="mini-stats">
+
+                <div>
+                    <strong>AI</strong>
+                    <small>Powered</small>
+                </div>
+
+                <div>
+                    <strong>Fast</strong>
+                    <small>Processing</small>
+                </div>
+
+                <div>
+                    <strong>Easy</strong>
+                    <small>To Use</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION -->
+    <section class="registration" id="register">
+
+        <div class="section-title">
+
+            <span>REGISTRATION</span>
+
+            <h2>
+                Student Registration Form
+            </h2>
+
+            <p>
+                Enter your details below to continue.
+            </p>
+
+        </div>
+
+
+        <form id="registrationForm" class="registration-form">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="form-section">
+
+                <h3>
+                    👤 Personal Information
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select id="category" required>
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option>General</option>
+                            <option>OBC</option>
+                            <option>SC</option>
+                            <option>ST</option>
+                            <option>EWS</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACADEMIC INFORMATION -->
+
+            <div class="form-section">
+
+                <h3>
+                    📚 Academic Information
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="marks">
+                            Marks Obtained
+                        </label>
+
+                        <input
+                            type="number"
+                            id="marks"
+                            placeholder="Enter marks"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="totalMarks">
+                            Total Marks
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalMarks"
+                            placeholder="Enter total marks"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="course">
+                            Preferred Course
+                        </label>
+
+                        <select id="course" required>
+
+                            <option value="">
+                                Select Course
+                            </option>
+
+                            <option>B.Tech</option>
+                            <option>BCA</option>
+                            <option>BBA</option>
+                            <option>B.Sc</option>
+                            <option>MCA</option>
+                            <option>MBA</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="state">
+                            State
+                        </label>
+
+                        <select id="state" required>
+
+                            <option value="">
+                                Select State
+                            </option>
+
+                            <option>Uttar Pradesh</option>
+                            <option>Delhi</option>
+                            <option>Haryana</option>
+                            <option>Rajasthan</option>
+                            <option>Bihar</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+                Analyze Registration 🚀
+            </button>
+
+        </form>
+
+
+        <!-- RESULT -->
+
+        <div id="result" class="result-box">
+
+            <div class="result-icon">
+                ✓
+            </div>
+
+            <h2>
+                Registration Analysis
+            </h2>
+
+            <p id="resultMessage">
+                Your result will appear here.
+            </p>
+
+            <div class="result-details">
+
+                <div>
+                    <span>Percentage</span>
+                    <strong id="percentage">--</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="status">--</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="section-title">
+
+            <span>ABOUT</span>
+
+            <h2>
+                How It Works
+            </h2>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📝
+                </div>
+
+                <h3>
+                    1. Enter Details
+                </h3>
+
+                <p>
+                    Enter your personal and academic information.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    2. AI Analysis
+                </h3>
+
+                <p>
+                    The system analyzes your academic information.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    3. Get Result
+                </h3>
+
+                <p>
+                    Get your registration status and recommendation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Registration Assistant |
+            AI Powered Student Registration
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const form =
+            document.getElementById("registrationForm");
+
+        const resultBox =
+            document.getElementById("result");
+
+        const percentageElement =
+            document.getElementById("percentage");
+
+        const statusElement =
+            document.getElementById("status");
+
+        const resultMessage =
+            document.getElementById("resultMessage");
+
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const marks =
+                Number(document.getElementById("marks").value);
+
+            const totalMarks =
+                Number(document.getElementById("totalMarks").value);
+
+            const course =
+                document.getElementById("course").value;
+
+
+            /* VALIDATION */
+
+            if (marks < 0 || totalMarks <= 0) {
+
+                alert("Please enter valid marks.");
+
+                return;
+            }
+
+
+            if (marks > totalMarks) {
+
+                alert(
+                    "Marks obtained cannot be greater than total marks."
+                );
+
+                return;
+            }
+
+
+            /* CALCULATE PERCENTAGE */
+
+            const percentage =
+                (marks / totalMarks) * 100;
+
+
+            percentageElement.textContent =
+                percentage.toFixed(2) + "%";
+
+
+            /* ELIGIBILITY */
+
+            let status;
+
+
+            if (percentage >= 75) {
+
+                status = "Eligible";
+
+                resultMessage.textContent =
+                    "Congratulations " +
+                    name +
+                    "! You have a strong academic score and are eligible for " +
+                    course +
+                    ".";
+
+            }
+
+            else if (percentage >= 50) {
+
+                status = "Possibly Eligible";
+
+                resultMessage.textContent =
+                    "Hello " +
+                    name +
+                    "! You may be eligible for " +
+                    course +
+                    ". Please check the official admission requirements.";
+
+            }
+
+            else {
+
+                status = "Not Eligible";
+
+                resultMessage.textContent =
+                    "Hello " +
+                    name +
+                    "! Your current percentage may not meet the basic requirement for " +
+                    course +
+                    ".";
+
+            }
+
+
+            statusElement.textContent = status;
+
+
+            /* SHOW RESULT */
+
+            resultBox.style.display = "block";
+
+
+            resultBox.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
